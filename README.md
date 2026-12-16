@@ -1,5 +1,10 @@
 # xfeedapi
 
+[![npm version](https://img.shields.io/npm/v/xfeedapi.svg)](https://www.npmjs.com/package/xfeedapi)
+[![Context7](https://img.shields.io/badge/Context7-Indexed-0ea5e9)](https://context7.com/xfeedapi/xfeedapi-js)
+[![CI](https://github.com/xfeedapi/xfeedapi-js/actions/workflows/ci.yml/badge.svg)](https://github.com/xfeedapi/xfeedapi-js/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Official zero-dependency TypeScript & JavaScript SDK for **[XFeedAPI](https://xfeedapi.com)** — Public X (Twitter) Data API with native `fetch` support for **Node.js 18+**, **Bun**, **Deno**, **Cloudflare Workers**, and **Edge runtimes**.
 
 - **Website & Dashboard:** https://xfeedapi.com
@@ -20,7 +25,7 @@ Or in Deno / JSR:
 import { XFeedClient } from 'jsr:@xfeedapi/xfeedapi';
 ```
 
-Create an API key (`xf_...`) at https://xfeedapi.com (includes **10,000 free trial credits**, no credit card required).
+Create an API key (`xf_...`) at https://xfeedapi.com (includes **5,000 free trial credits**, no credit card required).
 
 ## Quickstart
 
