@@ -1,0 +1,54 @@
+{
+  "name": "xfeedapi",
+  "version": "0.1.0",
+  "description": "Official zero-dependency TypeScript & JavaScript SDK for XFeedAPI — Public X (Twitter) Data API & x402 Base USDC client",
+  "keywords": [
+    "xfeedapi",
+    "twitter-api",
+    "x-api",
+    "twitter",
+    "social-data",
+    "ai-agents",
+    "x402",
+    "sdk"
+  ],
+  "license": "MIT",
+  "homepage": "https://xfeedapi.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xfeedapi/xfeedapi-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xfeedapi/xfeedapi-js/issues"
+  },
+  "author": {
+    "name": "XFeedAPI",
+    "url": "https://xfeedapi.com"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test tests/client.test.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "@xfeedapi/xfeedapi",
+  "version": "0.1.0",
+  "license": "MIT",
+  "exports": "./src/index.ts",
+  "publish": {
+    "include": [
+      "LICENSE",
+      "README.md",
+      "src/index.ts",
+      "src/client.ts",
+      "src/errors.ts",
+      "src/types.ts"
+    ]
+  }
+}
