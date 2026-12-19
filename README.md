@@ -19,13 +19,23 @@ Official zero-dependency TypeScript & JavaScript SDK for **[XFeedAPI](https://xf
 npm install xfeedapi
 ```
 
-Or in Deno / JSR:
+[Create an API key](https://xfeedapi.com/) and set `XFEEDAPI_API_KEY` in your environment. The free trial includes **5,000 credits** and requires no credit card.
+
+### Deno
+
+Save this example as `profile.ts`. Deno imports the published npm package directly.
 
 ```ts
-import { XFeedClient } from 'jsr:@xfeedapi/xfeedapi';
+import { XFeedClient } from 'npm:xfeedapi@0.1.0';
+
+const client = new XFeedClient();
+const profile = await client.getUserInfo('openai');
+console.log(profile.data);
 ```
 
-Create an API key (`xf_...`) at https://xfeedapi.com (includes **5,000 free trial credits**, no credit card required).
+```bash
+deno run --allow-env=XFEEDAPI_API_KEY --allow-net=api.xfeedapi.com profile.ts
+```
 
 ## Quickstart
 
@@ -50,6 +60,8 @@ console.log(search.tweets, search.next_cursor);
 const batch = await client.getTweetsByIds(['1891234567890123456']);
 console.log(batch.tweets);
 ```
+
+For a multi-page example, open [the pagination guide](https://xfeedapi.com/docs/x-api-rate-limits-pagination-and-payg-cost#request-examples) and select **Offline replay**. Run the TypeScript sample with Node.js 24 to see how three scans can return the same IDs but stop for different reasons. The replay uses simulated responses and needs no API key.
 
 ## Authentication & x402 Base USDC
 
