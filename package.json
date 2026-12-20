@@ -10,7 +10,10 @@
     "social-data",
     "ai-agents",
     "x402",
-    "sdk"
+    "sdk",
+    "twitterapi-io-alternative",
+    "twitterapi-io-migration",
+    "twitter-mcp"
   ],
   "license": "MIT",
   "homepage": "https://xfeedapi.com",

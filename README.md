@@ -63,6 +63,33 @@ console.log(batch.tweets);
 
 For a multi-page example, open [the pagination guide](https://xfeedapi.com/docs/x-api-rate-limits-pagination-and-payg-cost#request-examples) and select **Offline replay**. Run the TypeScript sample with Node.js 24 to see how three scans can return the same IDs but stop for different reasons. The replay uses simulated responses and needs no API key.
 
+## Migrating from twitterapi.io (HTTP 410)
+
+Effective December 19, 2026, `https://api.twitterapi.io` returns `HTTP 410 Gone` (`service_discontinued`) on every endpoint.
+
+**Option A — 1-line `fetch` swap (zero dependency change):**
+
+```ts
+// Before: https://api.twitterapi.io
+const baseUrl = process.env.TWITTER_API_BASE_URL ?? 'https://api.xfeedapi.com';
+const res = await fetch(`${baseUrl}/twitter/user/info?userName=openai`, {
+  headers: { 'X-API-Key': process.env.XFEEDAPI_API_KEY! },
+});
+```
+
+**Option B — Use the typed `xfeedapi` SDK (`npm install xfeedapi`):**
+
+```ts
+import { XFeedClient } from 'xfeedapi';
+
+const client = new XFeedClient({ apiKey: process.env.XFEEDAPI_API_KEY });
+const profile = await client.getUserInfo('openai');
+```
+
+- **37 compatible `/twitter/*` routes** across 24 public read-only actions (`$0.060`–`$0.080/1K` tweets, `$0.010/1K` batch profiles & followers, `$0.100/1K` single profiles, `$0.200/1K` search; `50%` off `X-Cache: HIT`; `$0` on errors & Fair Empty).
+- **Read-only scope:** Excludes write/posting, login/cookie sessions, DMs, `/oapi/my/info`, `/twitter/article`, and WebSocket/Webhook streams (use Official X API v2 for write/DM actions).
+- **Guide:** <https://xfeedapi.com/docs/twitterapi-io-migration> · **Trial & Payment:** 5,000 free credits (no card), `+20%` first top-up bonus, Whop (Card/Apple Pay), Alipay (CNY), NOWPayments Crypto (`+2%`), x402 Base USDC.
+
 ## Authentication & x402 Base USDC
 
 - Pass `{ apiKey: 'xf_...' }` (sends `Authorization: Bearer xf_...` by default, or `{ authHeader: 'x-api-key' }` for `X-API-Key`).
