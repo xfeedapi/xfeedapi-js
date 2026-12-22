@@ -26,7 +26,7 @@ npm install xfeedapi
 Save this example as `profile.ts`. Deno imports the published npm package directly.
 
 ```ts
-import { XFeedClient } from 'npm:xfeedapi@0.1.0';
+import { XFeedClient } from 'npm:xfeedapi@0.1.1';
 
 const client = new XFeedClient();
 const profile = await client.getUserInfo('openai');
@@ -86,9 +86,10 @@ const client = new XFeedClient({ apiKey: process.env.XFEEDAPI_API_KEY });
 const profile = await client.getUserInfo('openai');
 ```
 
-- **37 compatible `/twitter/*` routes** across 24 public read-only actions (`$0.060`–`$0.080/1K` tweets, `$0.010/1K` batch profiles & followers, `$0.100/1K` single profiles, `$0.200/1K` search; `50%` off `X-Cache: HIT`; `$0` on errors & Fair Empty).
+- **37 compatible `/twitter/*` routes** across 24 public read-only actions (`$0.120/1K` timelines, `$0.100/1K` batch IDs, `$0.250/1K` search, `$0.180/1K` single profiles, `$0.030/1K` batch profiles & followers; `50%` off `X-Cache: HIT`; `$0` on errors & Fair Empty).
 - **Read-only scope:** Excludes write/posting, login/cookie sessions, DMs, `/oapi/my/info`, `/twitter/article`, and WebSocket/Webhook streams (use Official X API v2 for write/DM actions).
-- **Guide:** <https://xfeedapi.com/docs/twitterapi-io-migration> · **Trial & Payment:** 5,000 free credits (no card), `+20%` first top-up bonus, Whop (Card/Apple Pay), Alipay (CNY), NOWPayments Crypto (`+2%`), x402 Base USDC.
+- **Trial & Payment:** `5,000` free trial credits (14 days, no card, `0.2 QPS`, `5` search calls/day), paid `4–20 QPS` (`Starter` `$10` to `Volume` `$250`, `+20%` / `30M` credits), `+10%` first top-up bonus on `$25+` packs (cap `250,000 cr`), Whop (Card/Apple Pay), direct Alipay (CNY), NOWPayments Crypto (`+5%`), x402 Base Mainnet USDC.
+- **Guides:** [n8n, Dify & MCP Migration](https://xfeedapi.com/docs/n8n-dify-twitter-api-migration) · [Agent Playbook (`/migrate.md`)](https://xfeedapi.com/migrate.md) · [Compare Alternatives (`/vs`)](https://xfeedapi.com/vs) · [Full Migration Guide](https://xfeedapi.com/docs/twitterapi-io-migration)
 
 ## Authentication & x402 Base USDC
 

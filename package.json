@@ -1,6 +1,6 @@
 {
   "name": "xfeedapi",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Official zero-dependency TypeScript & JavaScript SDK for XFeedAPI — Public X (Twitter) Data API & x402 Base USDC client",
   "keywords": [
     "xfeedapi",
