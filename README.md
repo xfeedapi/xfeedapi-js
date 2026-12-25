@@ -87,7 +87,7 @@ const profile = await client.getUserInfo('openai');
 ```
 
 - **37 compatible `/twitter/*` routes** across 24 public read-only actions (`$0.120/1K` timelines, `$0.100/1K` batch IDs, `$0.250/1K` search, `$0.180/1K` single profiles, `$0.030/1K` batch profiles & followers; `50%` off `X-Cache: HIT`; `$0` on errors & Fair Empty).
-- **Read-only scope:** Excludes write/posting, login/cookie sessions, DMs, `/oapi/my/info`, `/twitter/article`, and WebSocket/Webhook streams (use Official X API v2 for write/DM actions).
+- **Scope & roadmap:** 37 live compatible public read-only `/twitter/*` routes across 24 actions and Hosted MCP. Managed real-time Author & Keyword Webhooks and SSE/WebSocket streams are in active V2 development (cached REST polling is live today).
 - **Trial & Payment:** `5,000` free trial credits (14 days, no card, `0.2 QPS`, `5` search calls/day), paid `4–20 QPS` (`Starter` `$10` to `Volume` `$250`, `+20%` / `30M` credits), `+10%` first top-up bonus on `$25+` packs (cap `250,000 cr`), Whop (Card/Apple Pay), direct Alipay (CNY), NOWPayments Crypto (`+5%`), x402 Base Mainnet USDC.
 - **Guides:** [n8n, Dify & MCP Migration](https://xfeedapi.com/docs/n8n-dify-twitter-api-migration) · [Agent Playbook (`/migrate.md`)](https://xfeedapi.com/migrate.md) · [Compare Alternatives (`/vs`)](https://xfeedapi.com/vs) · [Full Migration Guide](https://xfeedapi.com/docs/twitterapi-io-migration)
 
